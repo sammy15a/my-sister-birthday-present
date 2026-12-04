@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Music, Pause, Play, RotateCcw, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import { CameraAlbumModal } from './components/CameraAlbumModal';
 import { ChoosePenguinStage } from './components/ChoosePenguinStage';
 import { GiftCakeStage } from './components/GiftCakeStage';
@@ -319,6 +320,7 @@ export default function App() {
         initialPhotoId={cameraPhotoId}
         onClose={() => setCameraOpen(false)}
       />
+      <Analytics />
     </div>
   );
 }
