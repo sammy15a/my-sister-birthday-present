@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-hand: 'Patrick Hand', cursive, sans-serif;
+    --font-script: 'Caveat', cursive, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FDF4F5;
+    color: #2E2624;
+  }
+
+  h1, h2, .font-kawaii {
+    font-family: var(--font-display);
+  }
+
+  .font-handwriting {
+    font-family: var(--font-hand);
+  }
+
+  .font-script-note {
+    font-family: var(--font-script);
+  }
+}
+
+.bg-pink-gingham {
+  background-color: #FFF8F9;
+  background-image:
+    linear-gradient(90deg, rgba(246, 200, 210, 0.42) 50%, transparent 50%),
+    linear-gradient(rgba(246, 200, 210, 0.42) 50%, transparent 50%);
+  background-size: 38px 38px;
+}
+
+.bg-notebook-lines {
+  background-color: #FFFDF8;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 30px,
+    rgba(225, 205, 198, 0.55) 31px
+  );
+  background-position: 0 12px;
+}
+
+@keyframes kawaii-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+}
+
+.animate-kawaii-bob {
+  animation: kawaii-bob 2.8s ease-in-out infinite;
+}
+
+@keyframes kawaii-wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-kawaii-wiggle {
+  animation: kawaii-wiggle 0.45s ease-in-out 2;
+}
+
+@keyframes candle-flicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scaleY(1.14) scaleX(0.92);
+    opacity: 1;
+  }
+}
+
+.animate-flame {
+  animation: candle-flicker 1.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes float-heart-up {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.75);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-56px) scale(1.15);
+  }
+}
+
+.animate-float-heart {
+  animation: float-heart-up 1.5s ease-out forwards;
+}
+
+@keyframes eq-pulse {
+  0%, 100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eq-pulse 0.7s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.animate-eq-2 {
+  animation: eq-pulse 0.55s ease-in-out 0.15s infinite;
+  transform-origin: bottom;
+}
+
+.animate-eq-3 {
+  animation: eq-pulse 0.8s ease-in-out 0.3s infinite;
+  transform-origin: bottom;
+}
+
+@keyframes hug-heart-beat {
+  0%, 100% {
+    transform: scale(0.97);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-hug-heart {
+  animation: hug-heart-beat 1.7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes hug-sway {
+  0%, 100% {
+    transform: rotate(-3.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(3.5deg) translateY(-4px);
+  }
+}
+
+.animate-hug-sway {
+  animation: hug-sway 2.2s ease-in-out infinite;
+  transform-origin: 110px 160px;
+}
+
+@keyframes hug-arm-left {
+  0%, 100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  50% {
+    transform: rotate(16deg) translateX(8px);
+  }
+}
+
+.animate-hug-arm-left {
+  animation: hug-arm-left 1.6s ease-in-out infinite;
+  transform-origin: 72px 132px;
+}
+
+@keyframes hug-arm-right {
+  0%, 100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  50% {
+    transform: rotate(-16deg) translateX(-8px);
+  }
+}
+
+.animate-hug-arm-right {
+  animation: hug-arm-right 1.6s ease-in-out infinite;
+  transform-origin: 148px 132px;
+}
+
+@keyframes hug-squeeze-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.13, 0.92);
+  }
+  70% {
+    transform: scale(0.96, 1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-hug-squeeze {
+  animation: hug-squeeze-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center bottom;
+}
+
+@keyframes continuous-heart-drift {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.75);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(1.15);
+  }
+}
+
+.animate-hug-float-1 {
+  animation: continuous-heart-drift 2.3s ease-in-out infinite;
+}
+
+.animate-hug-float-2 {
+  animation: continuous-heart-drift 2.7s ease-in-out 0.9s infinite;
+}
+
+.animate-hug-float-3 {
+  animation: continuous-heart-drift 2.5s ease-in-out 0.45s infinite;
+}
+
+@keyframes teddy-left-cuddle {
+  0%, 100% {
+    transform: translateX(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateX(5px) rotate(4deg);
+  }
+}
+
+.animate-teddy-left {
+  animation: teddy-left-cuddle 1.9s ease-in-out infinite;
+  transform-origin: 96px 175px;
+}
+
+@keyframes teddy-right-cuddle {
+  0%, 100% {
+    transform: translateX(0px) rotate(1deg);
+  }
+  50% {
+    transform: translateX(-5px) rotate(-4deg);
+  }
+}
+
+.animate-teddy-right {
+  animation: teddy-right-cuddle 1.9s ease-in-out infinite;
+  transform-origin: 164px 175px;
+}
+
+.heart-frame-clip {
+  clip-path: path('M 120 212 C 45 162, 6 116, 6 66 C 6 28, 36 4, 72 4 C 96 4, 112 18, 120 34 C 128 18, 144 4, 168 4 C 204 4, 234 28, 234 66 C 234 116, 195 162, 120 212 Z');
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kawaii-bob,
+  .animate-kawaii-wiggle,
+  .animate-flame,
+  .animate-pop-in,
+  .animate-float-heart,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-hug-heart,
+  .animate-hug-sway,
+  .animate-hug-arm-left,
+  .animate-hug-arm-right,
+  .animate-hug-squeeze,
+  .animate-hug-float-1,
+  .animate-hug-float-2,
+  .animate-hug-float-3,
+  .animate-teddy-left,
+  .animate-teddy-right {
+    animation: none;
+  }
+}
